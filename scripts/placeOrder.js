@@ -1,6 +1,6 @@
-import { placeOrder } from './DataStore.js'
+import { placeOrder } from './transientState.js'
 
-export const OrderButton = () => {
+export const PlaceOrder = () => {
     return `<button id="order-button">Place Order</button>`
 }
 

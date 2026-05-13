@@ -1,4 +1,4 @@
-import { setMetal, setSize, setStyle } from './DataStore.js'
+import { setMetal, setSize, setStyle } from './transientState.js'
 
 document.addEventListener("change", (event) => {
     if (event.target.name === "metal") {
