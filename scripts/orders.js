@@ -1,27 +1,17 @@
 export const Orders = async () => {
-    const fetchResponse = await fetch("http://localhost:8088/orders")
+    const fetchResponse = await fetch("http://localhost:8088/orders?_expand=metal&_expand=size&_expand=style")
     const orders = await fetchResponse.json()
 
-    const metalsResponse = await fetch("http://localhost:8088/metals")
-    const metals = await metalsResponse.json()
-
-    const sizesResponse = await fetch("http://localhost:8088/sizes")
-    const sizes = await sizesResponse.json()
-
-    const stylesResponse = await fetch("http://localhost:8088/styles")
-    const styles = await stylesResponse.json()
-
     let ordersHTML = orders.map((order) => {
-        const metal = metals.find(m => m.id === order.metalId)
-        const size = sizes.find(s => s.id === order.sizeId)
-        const style = styles.find(st => st.id === order.styleId)
+        if (!order.metal || !order.size || !order.style) return ""
 
-        if (!metal || !size || !style) return ""
+        const orderPrice = order.metal.price + order.style.price + order.size.price
 
         return `<div class="custom-order">
-            <p>Metal: ${metal.metal} — $${metal.price}</p>
-            <p>Size: ${size.carets} carets — $${size.price}</p>
-            <p>Style: ${style.style} — $${style.price}</p>
+            <p>Metal: ${order.metal.metal} — $${order.metal.price}</p>
+            <p>Size: ${order.size.carets} carets — $${order.size.price}</p>
+            <p>Style: ${order.style.style} — $${order.style.price}</p>
+            <p>Total: $${orderPrice.toFixed(2)}</p>
         </div>`
     }).join("")
 
