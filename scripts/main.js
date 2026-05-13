@@ -1,13 +1,15 @@
 import { MetalOptions } from './MetalOptions.js'
 import { StyleOptions } from './StyleOptions.js'
 import { SizeOptions } from './SizeOptions.js'
-
+import { placeOrder } from './placeOrder.js'
+import './eventListeners.js'
 const container = document.querySelector('#container')
 
 const render = async () => {
     const metalOptionsHTML = await MetalOptions()
     const sizeOptionsHTML = await SizeOptions()
     const styleOptionsHTML = await StyleOptions()
+    const placeOrderHTML = placeOrder()
 
     const composedHTML = `
         <h1>Kneel Diamonds</h1>

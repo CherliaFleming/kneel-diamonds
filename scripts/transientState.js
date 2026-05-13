@@ -15,3 +15,15 @@ export const setMetal = (id) => {
 export const setStyle = (id) => {
     customerOrder.styleId = id
 }
+
+export const placeOrder = async () => {
+    const postOptions = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customerOrder)
+    }
+
+    const response = await fetch("http://localhost:8088/orders", postOptions)
+}
